@@ -17,7 +17,10 @@
 - lua-language-server
 - rust-analyzer
 - haskell-language-server
+- moon-lsp — MoonBit toolchain (`~/.moon/bin/moon-lsp`)
 - oxlint
+
+MoonBit (`.mbt` / `.mbti`) は公式 Tree-sitter parser と `moon-lsp` を使用する。
 
 ### Formatter
 

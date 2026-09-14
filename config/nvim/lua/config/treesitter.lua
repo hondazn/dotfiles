@@ -2,6 +2,17 @@
 -- 誰も起動しない。パーサは stdpath("data")/site/parser に入り常に runtimepath 上にあるため、
 -- 起動も ft の対応付けもプラグインのロードを待たずここで行う
 vim.treesitter.language.register("markdown", "octo")
+vim.filetype.add({
+	extension = {
+		mbt = "moonbit",
+		mbti = "moonbit",
+	},
+	filename = {
+		["moon.mod"] = "moonbit",
+		["moon.pkg"] = "moonbit",
+		["moon.work"] = "moonbit",
+	},
+})
 
 -- 取得を試みた言語。オフライン等で失敗したとき、開くたびに叩きに行かないよう記録する
 local attempted = {}

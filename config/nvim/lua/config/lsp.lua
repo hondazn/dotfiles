@@ -17,6 +17,13 @@ vim.lsp.config("rust_analyzer", {
 	},
 })
 vim.lsp.enable("hls")
+local moon_home = vim.env.MOON_HOME or vim.fs.joinpath(vim.env.HOME, ".moon")
+vim.lsp.config("moonbit_ls", {
+	cmd = { vim.fs.joinpath(moon_home, "bin", "moon-lsp"), "--stdio" },
+	filetypes = { "moonbit" },
+	root_markers = { "moon.mod", "moon.mod.json", "moon.work" },
+})
+vim.lsp.enable("moonbit_ls")
 
 local function typescript_major(bufnr)
 	local root = vim.fs.root(bufnr, "node_modules")
