@@ -36,7 +36,7 @@ if status is-interactive
 	alias gdifff "git diff --name-only"
 	alias gdiffw "git diff --word-diff"
 
-	alias tailscale "/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+	# alias tailscale "/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 	alias beep "afplay /System/Library/Sounds/Blow.aiff"
 
 	# key bindings
