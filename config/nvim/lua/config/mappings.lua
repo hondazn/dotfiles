@@ -65,7 +65,28 @@ map("n", "<leader>nh", function() Snacks.notifier.show_history() end, { desc = "
 map("n", "<C-S-p>", function() Snacks.picker.commands() end, { desc = "Select commands" })
 map("n", "<leader>fc", function() Snacks.picker.commands() end, { desc = "Select commands" })
 map("n", "<leader>ff", function() Snacks.picker.files() end, { desc = "Select find files" })
-map("n", "<leader>fg", function() Snacks.picker.grep() end, { desc = "Select live grep" })
+-- nvim-rooter が :pwd を git root に変えるため、cwd 省略の grep は
+-- リポジトリ全体 (無名バッファでは起動ディレクトリ) を見に行く。
+-- fg は開いているファイルのディレクトリに明示して狭める。
+local function picker_buf_dir()
+	if vim.bo.filetype == "oil" then
+		local ok, oil = pcall(require, "oil")
+		if ok then
+			local dir = oil.get_current_dir()
+			if dir and dir ~= "" then return dir end
+		end
+	end
+	local name = vim.api.nvim_buf_get_name(0)
+	if name ~= "" and not name:match("^%w+://") then return vim.fn.fnamemodify(name, ":h") end
+	return vim.fn.getcwd(0)
+end
+map("n", "<leader>fg", function() Snacks.picker.grep({ cwd = picker_buf_dir() }) end, { desc = "Grep (buffer dir)" })
+map(
+	"n",
+	"<leader>fG",
+	function() Snacks.picker.grep({ cwd = Snacks.git.get_root() or picker_buf_dir() }) end,
+	{ desc = "Grep (git root)" }
+)
 map("n", "<leader>ft", function() Snacks.picker.colorschemes() end, { desc = "Select colorscheme theme" })
 map("n", "<leader>fr", function() Snacks.picker.recent() end, { desc = "List recent files" })
 map("n", "<leader>fp", function() Snacks.picker.git_projects() end, { desc = "List git projects" })
