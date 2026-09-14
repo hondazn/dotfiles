@@ -17,6 +17,7 @@ vim.lsp.config("rust_analyzer", {
 	},
 })
 vim.lsp.enable("hls")
+vim.lsp.enable("ocamllsp")
 local moon_home = vim.env.MOON_HOME or vim.fs.joinpath(vim.env.HOME, ".moon")
 vim.lsp.config("moonbit_ls", {
 	cmd = { vim.fs.joinpath(moon_home, "bin", "moon-lsp"), "--stdio" },
