@@ -15,6 +15,11 @@ if status is-interactive
 	# PATH settings
 	set -gx PATH $HOME/.local/bin $PATH
 	set -gx PATH $HOME/bin $PATH
+	# moonbit
+	fish_add_path "$HOME/.moon/bin"
+	if command -q moon
+		moon shell-completion --shell fish | source
+	end
 	set -gx XDG_CONFIG_HOME "$HOME/.config"
 	# Cursor CLI: XDG_CONFIG_HOME があると設定が ~/.config/cursor に逸れる。
 	# agents/skills は常に ~/.cursor なので、設定もここに揃える。
