@@ -1,38 +1,50 @@
+set -l os (uname -s)
+
 # 環境変数は非対話でも設定する。fish はログインシェルなので、
 # rex run が起動するコマンドもここで PATH を得る。
-if test -e /opt/homebrew/bin/brew
+if test -x /opt/homebrew/bin/brew
 	eval "$(/opt/homebrew/bin/brew shellenv)"
-else if test -e /home/linuxbrew/.linuxbrew/bin/brew
+else if test -x /usr/local/bin/brew
+	eval "$(/usr/local/bin/brew shellenv)"
+else if test -x /home/linuxbrew/.linuxbrew/bin/brew
 	eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 end
-source "$HOME/.cargo/env.fish"
-set -gx PATH $HOME/.bun/bin $PATH
-set -gx PATH $HOME/.local/bin $PATH
-set -gx PATH $HOME/bin $PATH
+if test -f "$HOME/.cargo/env.fish"
+	source "$HOME/.cargo/env.fish"
+end
+fish_add_path --global --path "$HOME/bin" "$HOME/.local/bin" "$HOME/.bun/bin"
 # moonbit
-fish_add_path "$HOME/.moon/bin"
+fish_add_path --global --path "$HOME/.moon/bin"
 set -gx XDG_CONFIG_HOME "$HOME/.config"
 # Cursor CLI: XDG_CONFIG_HOME があると設定が ~/.config/cursor に逸れる。
 # agents/skills は常に ~/.cursor なので、設定もここに揃える。
 set -gx CURSOR_CONFIG_DIR "$HOME/.cursor"
 set -gx EDITOR nvim
 set -gx CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING 1
-if not status is-interactive
+if not status is-interactive; and command -q mise
 	mise activate fish --shims | source
 end
 
 if status is-interactive
-	tabs -4
+	if command -q tabs; and isatty stdout; and set -q TERM; and test "$TERM" != dumb
+		tabs -4
+	end
 
-	eval "$(mise activate fish)"
-	sk --shell fish | source
+	if command -q mise
+		mise activate fish | source
+	end
+	if command -q sk
+		sk --shell fish | source
+	end
 	if command -q moon
 		moon shell-completion --shell fish | source
 	end
 
 	# Alias
-	alias ll "eza -la --color=always --group-directories-first --icons --hyperlink"
-	alias la "eza -a --color=always --group-directories-first --icons --hyperlink"
+	if command -q eza
+		alias ll "eza -la --color=always --group-directories-first --icons --hyperlink"
+		alias la "eza -a --color=always --group-directories-first --icons --hyperlink"
+	end
 	# herdr の open-in-nvim plugin が #<line> を読んで該当行へ飛ぶ。
 	alias rg "rg --hyperlink-format=kitty"
 	alias gst "git status --short --branch"
@@ -41,8 +53,9 @@ if status is-interactive
 	alias gdifff "git diff --name-only"
 	alias gdiffw "git diff --word-diff"
 
-	# alias tailscale "/Applications/Tailscale.app/Contents/MacOS/Tailscale"
-	alias beep "afplay /System/Library/Sounds/Blow.aiff"
+	if test "$os" = Darwin; and command -q afplay
+		alias beep "afplay /System/Library/Sounds/Blow.aiff"
+	end
 
 	# key bindings
 	bind \cq 'gwcd; commandline -f repaint'
