@@ -1,5 +1,21 @@
 set -l os (uname -s)
 
+# opencode / pnpm
+fish_add_path --global --path "$HOME/.opencode/bin"
+if not set -q PNPM_HOME; or test -z "$PNPM_HOME"
+	switch $os
+		case Darwin
+			set -gx PNPM_HOME "$HOME/Library/pnpm"
+		case '*'
+			if set -q XDG_DATA_HOME; and test -n "$XDG_DATA_HOME"
+				set -gx PNPM_HOME "$XDG_DATA_HOME/pnpm"
+			else
+				set -gx PNPM_HOME "$HOME/.local/share/pnpm"
+			end
+	end
+end
+fish_add_path --global --path "$PNPM_HOME/bin" "$PNPM_HOME"
+
 # 環境変数は非対話でも設定する。fish はログインシェルなので、
 # rex run が起動するコマンドもここで PATH を得る。
 if test -x /opt/homebrew/bin/brew
