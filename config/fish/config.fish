@@ -76,3 +76,11 @@ if status is-interactive
 	# key bindings
 	bind \cq 'gwcd; commandline -f repaint'
 end
+# >>> kache test runner >>>
+if test -z "$CARGO_TARGET_AARCH64_APPLE_DARWIN_RUNNER"; set -gx CARGO_TARGET_AARCH64_APPLE_DARWIN_RUNNER 'kache test-runner'; else; set -gx CARGO_TARGET_AARCH64_APPLE_DARWIN_RUNNER $CARGO_TARGET_AARCH64_APPLE_DARWIN_RUNNER; end
+# <<< kache test runner <<<
+# >>> kache compiler cache >>>
+if test "$PATH[1]" != '/Users/hondazn/.local/lib/kache/shims'
+    set -gx PATH '/Users/hondazn/.local/lib/kache/shims' $PATH
+end
+# <<< kache compiler cache <<<
