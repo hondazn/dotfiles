@@ -1,31 +1,33 @@
+# 環境変数は非対話でも設定する。fish はログインシェルなので、
+# rex run が起動するコマンドもここで PATH を得る。
+if test -e /opt/homebrew/bin/brew
+	eval "$(/opt/homebrew/bin/brew shellenv)"
+else if test -e /home/linuxbrew/.linuxbrew/bin/brew
+	eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+end
+source "$HOME/.cargo/env.fish"
+set -gx PATH $HOME/.local/bin $PATH
+set -gx PATH $HOME/bin $PATH
+# moonbit
+fish_add_path "$HOME/.moon/bin"
+set -gx XDG_CONFIG_HOME "$HOME/.config"
+# Cursor CLI: XDG_CONFIG_HOME があると設定が ~/.config/cursor に逸れる。
+# agents/skills は常に ~/.cursor なので、設定もここに揃える。
+set -gx CURSOR_CONFIG_DIR "$HOME/.cursor"
+set -gx EDITOR nvim
+set -gx CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING 1
+if not status is-interactive
+	mise activate fish --shims | source
+end
+
 if status is-interactive
-	# Commands to run in interactive sessions can go here
 	tabs -4
 
-	# CLI tools
-	if test -e /opt/homebrew/bin/brew
-		eval "$(/opt/homebrew/bin/brew shellenv)"
-	else if test -e /home/linuxbrew/.linuxbrew/bin/brew
-		eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-	end
 	eval "$(mise activate fish)"
 	sk --shell fish | source
-	source "$HOME/.cargo/env.fish"
-
-	# PATH settings
-	set -gx PATH $HOME/.local/bin $PATH
-	set -gx PATH $HOME/bin $PATH
-	# moonbit
-	fish_add_path "$HOME/.moon/bin"
 	if command -q moon
 		moon shell-completion --shell fish | source
 	end
-	set -gx XDG_CONFIG_HOME "$HOME/.config"
-	# Cursor CLI: XDG_CONFIG_HOME があると設定が ~/.config/cursor に逸れる。
-	# agents/skills は常に ~/.cursor なので、設定もここに揃える。
-	set -gx CURSOR_CONFIG_DIR "$HOME/.cursor"
-	set -gx EDITOR nvim
-	set -gx CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING 1
 
 	# Alias
 	alias ll "eza -la --color=always --group-directories-first --icons"
