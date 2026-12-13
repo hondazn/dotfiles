@@ -1,4 +1,4 @@
-function gh-dash-pr-nvim -d 'Open a PR worktree in nvim inside a new herdr tab'
+function gh-dash-pr-nvim -d 'Open a PR worktree in nvim inside a new rex window'
     argparse 'repo=' 'pr=' 'repo-path=' 'head-ref=' -- $argv
     or return 1
 
@@ -9,5 +9,5 @@ function gh-dash-pr-nvim -d 'Open a PR worktree in nvim inside a new herdr tab'
         --head-ref $_flag_head_ref)
     or return 1
 
-    __herdr_open_tab --cwd "$wt" --label "nvim #$_flag_pr" --focus nvim
+    rex run --cwd "$wt" --label "nvim #$_flag_pr" -- nvim
 end

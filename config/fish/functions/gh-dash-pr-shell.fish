@@ -1,4 +1,4 @@
-function gh-dash-pr-shell -d 'Open a fish shell in the PR worktree inside a new herdr tab'
+function gh-dash-pr-shell -d 'Open a fish shell in the PR worktree inside a new rex window'
     argparse 'repo=' 'pr=' 'repo-path=' 'head-ref=' -- $argv
     or return 1
 
@@ -9,5 +9,5 @@ function gh-dash-pr-shell -d 'Open a fish shell in the PR worktree inside a new 
         --head-ref $_flag_head_ref)
     or return 1
 
-    __herdr_open_tab --cwd "$wt" --label "shell #$_flag_pr" --focus fish
+    rex run --cwd "$wt" --label "shell #$_flag_pr" -- fish
 end

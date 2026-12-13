@@ -97,7 +97,7 @@ test_links_nested_file_target() {
   HOME="$home" "$INSTALL" >/dev/null
 
   check 'creates parent directory for nested target' \
-    "$(readlink "$home/.config/herdr/config.toml")" "$REPO_DIR/config/herdr/config.toml"
+    "$(readlink "$home/.config/rex/init.lua")" "$REPO_DIR/config/rex/init.lua"
   rm -rf "$home"
 }
 
@@ -105,14 +105,14 @@ test_uninstall_keeps_parent_of_nested_target() {
   local home
   home=$(fake_home)
   HOME="$home" "$INSTALL" >/dev/null
-  printf 'local\n' >"$home/.config/herdr/herdr-server.log"
+  printf 'local\n' >"$home/.config/rex/terminfo-hosts"
 
   HOME="$home" "$INSTALL" uninstall >/dev/null
 
   check 'removes nested link on uninstall' \
-    "$(path_state "$home/.config/herdr/config.toml")" absent
+    "$(path_state "$home/.config/rex/init.lua")" absent
   check 'keeps parent directory holding local files' \
-    "$(path_state "$home/.config/herdr/herdr-server.log")" present
+    "$(path_state "$home/.config/rex/terminfo-hosts")" present
   rm -rf "$home"
 }
 
@@ -128,6 +128,10 @@ test_skips_retired_targets() {
     "$(path_state "$home/.config/yabai")" absent
   check 'does not link retired skhd config' \
     "$(path_state "$home/.config/skhd")" absent
+  check 'does not link retired ghostty config' \
+    "$(path_state "$home/.config/ghostty")" absent
+  check 'does not link retired herdr config' \
+    "$(path_state "$home/.config/herdr")" absent
   rm -rf "$home"
 }
 

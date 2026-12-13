@@ -14,7 +14,7 @@ macOS/Linux対応のdotfilesリポジトリ。外部依存を持たないbashス
 ./test.sh                # install.shの振る舞いを検証
 ```
 
-マッピング定義: `install.sh` 冒頭の `COMMON_TARGETS` / `MACOS_TARGETS` 配列 — `config/<name>` が `~/.config/<name>` にシンボリックリンクされる。macOS専用設定（karabiner, paneru）は `uname -s` で条件分岐。ターゲットは `herdr/config.toml` のようにネストしたパス（ファイル単位のリンク）も指定できる。リンク先に実体がある場合は `<name>.bak.<日時>` へ退避してから置き換える。
+マッピング定義: `install.sh` 冒頭の `COMMON_TARGETS` / `MACOS_TARGETS` 配列 — `config/<name>` が `~/.config/<name>` にシンボリックリンクされる。macOS専用設定（karabiner, paneru）は `uname -s` で条件分岐。ターゲットは `rex/init.lua` のようにネストしたパス（ファイル単位のリンク）も指定できる。リンク先に実体がある場合は `<name>.bak.<日時>` へ退避してから置き換える。
 
 macOS標準のbashは3.2のため、連想配列や `mapfile` は使わない。
 
@@ -25,22 +25,24 @@ config/
 ├── nvim/        # Neovim設定 (lazy.nvim, catppuccin-mocha)
 ├── fish/        # Fish shell設定 (mise, sk, cargo)
 ├── git/         # Git設定
-├── ghostty/     # Ghosttyターミナル設定
 ├── gh-dash/     # gh-dash設定
-├── herdr/       # Herdr設定（config.tomlのみファイル単位でリンク）
+├── rex/         # Rex設定（init.luaのみファイル単位でリンク）
 ├── lazygit/     # LazyGit設定
 ├── karabiner/   # Karabiner-Elements (macOS)
 ├── paneru/      # Paneru (macOS)
 ├── skhd/        # skhd (macOS・paneruへ移行・デプロイ対象外)
 ├── yabai/       # yabai (macOS・paneruへ移行・デプロイ対象外)
+├── herdr/       # Herdr設定（rexへ移行・デプロイ対象外）
+├── ghostty/     # Ghosttyターミナル設定（rexへ移行・デプロイ対象外）
 ├── zellij/      # Zellij設定（herdrへ移行・デプロイ対象外）
 ├── tmux/        # tmux設定（未使用・デプロイ対象外）
 └── alacritty/   # Alacritty設定（未使用・デプロイ対象外）
 ```
 
-マルチプレクサは herdr を使う。`config/fish/functions/__herdr_open_tab.fish` が
-`herdr tab create` と `herdr pane run` をまとめており、lazygit・gh-dash から
-新しいタブでコマンドを開く用途はすべてこの関数を経由する。
+マルチプレクサは rex を使う。Linux マシンは `rex server install` で常駐させた
+rex サーバーとして使う。gh-dash から新しいウィンドウで
+コマンドを開く用途は `rex run` を直接呼ぶ（終了時にブロックが閉じ、
+呼び出し元の `REX_SESSION` を継承する）。
 
 ### Neovim設定の構造
 
