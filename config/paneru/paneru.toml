@@ -1,9 +1,13 @@
 # basic .paneru.toml
+default_workspaces = 1
+
 [options]
 focus_follows_mouse = true
 mouse_follows_focus = true
-horizontal_mouse_warp = 1
-animation_speed = 16
+virtual_workspace_animations = true
+reap_empty_workspaces = true
+create_virtual_workspace_automatically = false
+animation_speed = 8
 
 [bindings]
 window_manage = "alt - t"
@@ -21,11 +25,14 @@ window_center = "alt - c"
 quit = "ctrl + alt - q"
 
 [swipe]
+sensitivity = 0.25
+deceleration = 4.0
 continuous = true
 
 [swipe.gesture]
 fingers_count = 3
 direction = "Natural"
+vertical = false
 
 [padding]
 top = 8
@@ -33,6 +40,12 @@ bottom = 8
 left = 8
 right = 8
 
-[decorations.active.border]
-enabled = true
-color = "#009999"
+# [decorations.active.border]
+# enabled = true
+# color = "#009999"
+
+# [windows.ghostty_quick]
+# bundle_id = "com.mitchellh.ghostty"
+# title = ".*"
+# subrole = "AXFloatingWindow"
+# floating = true

@@ -22,7 +22,11 @@ return {
 			callback = register_moonbit,
 		})
 		register_moonbit()
-		require("nvim-treesitter").setup({})
+		-- install 先を rtp の先頭に置く。plugin ディレクトリに落ちた parser/*.so より
+		-- こちらを先に読ませる（setup は install_dir を渡したときだけ rtp を足す）
+		require("nvim-treesitter").setup({
+			install_dir = vim.fn.stdpath("data") .. "/site",
+		})
 
 		local ensure =
 			{ "lua", "luadoc", "printf", "vim", "vimdoc", "typescript", "markdown", "markdown_inline", "rust" }
